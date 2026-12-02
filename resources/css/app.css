@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --color-cream: #fbf8f3;
+    --color-paper: #fffdf9;
+    --color-sand: #f0e9df;
+    --color-line: #e8dfd5;
+    --color-ink: #302923;
+    --color-muted: #716961;
+    --color-earth: #80614b;
+    --color-earth-dark: #5c4034;
+    --color-clay: #a5655a;
+    --color-rose: #d9a39d;
+    --color-rose-soft: #f3e3e1;
+    --color-focus: #5c4034;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.skip-link {
+    position: absolute;
+    z-index: 10;
+    top: 0.75rem;
+    left: 0.75rem;
+    transform: translateY(-200%);
+    border-radius: 9999px;
+    background: var(--color-earth-dark);
+    padding: 0.75rem 1rem;
+    color: white;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.product-placeholder {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    place-items: center;
+    background:
+        radial-gradient(circle at 18% 20%, rgb(255 253 249 / 80%) 0 1px, transparent 2px),
+        radial-gradient(circle at 82% 72%, rgb(128 97 75 / 14%) 0 1px, transparent 2px),
+        var(--color-sand);
+    background-size: 24px 24px, 30px 30px, auto;
+}
+
+.product-placeholder::before {
+    width: 42%;
+    aspect-ratio: 1;
+    border: 1rem dotted var(--color-clay);
+    border-radius: 50%;
+    content: "";
+    filter: drop-shadow(0 8px 8px rgb(92 64 52 / 14%));
+    transform: rotate(-18deg);
+}
+
+.product-placeholder > span {
+    position: absolute;
+    bottom: 1.25rem;
+    border-radius: 9999px;
+    background: var(--color-paper);
+    padding: 0.5rem 0.875rem;
+    color: var(--color-earth-dark);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
